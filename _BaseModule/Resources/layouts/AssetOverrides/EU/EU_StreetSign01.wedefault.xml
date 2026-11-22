@@ -1,5 +1,21 @@
-<WELayout>
+﻿<WELayout>
+  <updateGroup>0x00001401</updateGroup>
+  <updateGroup>0x00001402</updateGroup>
+  <updateGroup>0x00001501</updateGroup>
+  <updateGroup>0x00000201</updateGroup>
+  <updateGroup>0xF4610102</updateGroup>
+  <updateGroup>0x00001201</updateGroup>
+  <updateGroup>0xF4610201</updateGroup>
+  <updateGroup>0xF4610101</updateGroup>
   <children>
+        <updateGroup>0x00001401</updateGroup>
+    <updateGroup>0x00001402</updateGroup>
+    <updateGroup>0x00001501</updateGroup>
+    <updateGroup>0x00000201</updateGroup>
+    <updateGroup>0xF4610102</updateGroup>
+    <updateGroup>0x00001201</updateGroup>
+    <updateGroup>0xF4610201</updateGroup>
+    <updateGroup>0xF4610101</updateGroup>
     <self itemName="Global Transform">
       <transform alignment="Left" arrayAxisOrder="XYZ">
         <offsetPosition x="0" y="0" z="0" />
@@ -43,7 +59,15 @@
         </defaultStyle>
       </self>
       <children>
-        <self itemName="Sign1">
+            <updateGroup>0x00001401</updateGroup>
+    <updateGroup>0x00001402</updateGroup>
+    <updateGroup>0x00001501</updateGroup>
+    <updateGroup>0x00000201</updateGroup>
+    <updateGroup>0xF4610102</updateGroup>
+    <updateGroup>0x00001201</updateGroup>
+    <updateGroup>0xF4610201</updateGroup>
+    <updateGroup>0xF4610101</updateGroup>
+    <self itemName="Sign1">
           <transform alignment="Left" arrayAxisOrder="XYZ">
             <offsetPosition x="0" y="0" z="0" />
             <offsetRotation x="-0" y="0" z="0" />
@@ -98,7 +122,15 @@
         </children>
       </children>
       <children>
-        <self itemName="Sign2">
+            <updateGroup>0x00001401</updateGroup>
+    <updateGroup>0x00001402</updateGroup>
+    <updateGroup>0x00001501</updateGroup>
+    <updateGroup>0x00000201</updateGroup>
+    <updateGroup>0xF4610102</updateGroup>
+    <updateGroup>0x00001201</updateGroup>
+    <updateGroup>0xF4610201</updateGroup>
+    <updateGroup>0xF4610101</updateGroup>
+    <self itemName="Sign2">
           <transform alignment="Left" arrayAxisOrder="XYZ">
             <offsetPosition x="0" y="0" z="0" />
             <offsetRotation x="-0" y="0" z="0" />

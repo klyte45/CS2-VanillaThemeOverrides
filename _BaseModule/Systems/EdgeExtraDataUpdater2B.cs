@@ -5,6 +5,7 @@ using Game.Tools;
 using Unity.Burst.Intrinsics;
 using Unity.Entities;
 using Unity.Jobs;
+using VanillaThemeOverride.Psl;
 
 #if BURST
 using Unity.Burst;
@@ -62,6 +63,7 @@ namespace VanillaThemeOverride.Systems
                     m_DeletedLookup = GetComponentLookup<Deleted>(true),
                     m_aggregatedLkp = GetComponentLookup<Aggregated>(true)
                 }.ScheduleParallel(m_ModifiedQuery, Dependency).Complete();
+                PslRegistration.Refresh(VtoUpdateGroups.StreetAddressRange, VtoUpdateGroups.StreetPlateGeometry);
             }
         }
 

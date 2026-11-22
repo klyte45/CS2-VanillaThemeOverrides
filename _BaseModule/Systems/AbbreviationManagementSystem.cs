@@ -5,6 +5,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using Unity.Entities;
 using UnityEngine;
+using VanillaThemeOverride.Psl;
 
 #if BURST
 using Unity.Burst;
@@ -88,6 +89,7 @@ namespace VanillaThemeOverride.Systems
                 Debug.LogError($"Error loading abbreviations: {ex.Message}");
             }
             AbbreviatedNamesCache.Clear();
+            PslRegistration.Refresh(VtoUpdateGroups.AbbreviationRules);
         }
 
         private void AddRegex(string regex, string replacement)
@@ -150,6 +152,8 @@ namespace VanillaThemeOverride.Systems
                 reader.Read(out string replacement);
                 AddRegex(originalRegex, replacement);
             }
+            AbbreviatedNamesCache.Clear();
+            PslRegistration.Refresh(VtoUpdateGroups.AbbreviationRules);
         }
         public void Serialize<TWriter>(TWriter writer) where TWriter : IWriter
         {
@@ -170,6 +174,10 @@ namespace VanillaThemeOverride.Systems
             if (File.Exists(defaultFilePath))
             {
                 LoadAbbreviations(defaultFilePath);
+            }
+            else
+            {
+                PslRegistration.Refresh(VtoUpdateGroups.AbbreviationRules);
             }
         }
 

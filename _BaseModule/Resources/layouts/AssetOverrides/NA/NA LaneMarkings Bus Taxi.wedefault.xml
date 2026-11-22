@@ -1,4 +1,5 @@
-<WELayout>
+﻿<WELayout>
+  <updateGroup>0x00000000</updateGroup>
   <children>
     <self itemName="BusTaxiDecal">
       <transform>

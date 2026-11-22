@@ -9,10 +9,12 @@ using System.Collections.Generic;
 using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
+using VanillaThemeOverride.Psl;
 using VanillaThemeOverride.Systems;
 
 namespace VanillaThemeOverride.Functions
 {
+    [ModFormulaCategory("K45::we_vto.formulaCategory[streetPlate]")]
     public static class StreetPlateFn
     {
         public struct StreetPlateCacheData : IComponentData
@@ -41,10 +43,12 @@ namespace VanillaThemeOverride.Functions
                 => (edge == thisEdge && version == thisVersion) || (edge == otherEdge && version == otherVersion);
         }
 
+        [ModFormula(typeof(StreetNumberRange), RequiredUpdateGroups = new uint[] { VtoUpdateGroups.StreetAddressRange, VtoUpdateGroups.BuildingAddress, VtoUpdateGroups.RoadNodeExtraData })]
         public static StreetNumberRange GetNumberRange(Entity reference, Dictionary<string, string> vars)
             => RunWithCache(reference, vars, default, GenerateNumberText);
 
 
+        [ModFormula(typeof(float3), RequiredUpdateGroups = new uint[] { VtoUpdateGroups.StreetPlateGeometry, VtoUpdateGroups.RoadNodeExtraData })]
         public static float3 GetSignDirectionAngle(Entity reference, Dictionary<string, string> vars)
             => RunWithCache(
                 reference,
@@ -52,6 +56,8 @@ namespace VanillaThemeOverride.Functions
                 default,
                 (_, data, cachedData) => new float3(0, data.RefEdge == cachedData.thisEdge ? cachedData.thisRoadAngle : cachedData.otherRoadAngle, 0)
                 );
+
+        [ModFormula(typeof(float3), RequiredUpdateGroups = new uint[] { VtoUpdateGroups.StreetPlateGeometry, VtoUpdateGroups.RoadNodeExtraData })]
         public static float3 GetSignOffsetPosition(Entity reference, Dictionary<string, string> vars)
             => RunWithCache(reference, vars, default, (_, data, cachedData) => cachedData.offsetPosition);
 
@@ -79,6 +85,7 @@ namespace VanillaThemeOverride.Functions
                 }
                 else
                 {
+                    PslRegistration.Refresh(VtoUpdateGroups.StreetPlateGeometry);
                     EdgeExtraDataUpdater.EnqueueToRun((ecb) =>
                     {
                         ecb.RemoveComponent<StreetPlateCacheData>(reference);

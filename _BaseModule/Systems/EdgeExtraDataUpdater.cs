@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Entities;
+using VanillaThemeOverride.Psl;
 
 #if BURST
 using Unity.Burst;
@@ -89,6 +90,7 @@ namespace VanillaThemeOverride.Systems
                         VersionIdentifier = Guid.NewGuid()
                     };
                     ecb.AddComponent(edge, edgeNodeInfo);
+                    PslRegistration.Refresh(VtoUpdateGroups.StreetAddressRange);
                     if (EntityManager.TryGetComponent<Aggregated>(edge, out var agg))
                     {
                         if (EntityManager.TryGetBuffer<ConnectedEdge>(edgeNodesData.m_Start, true, out var startEdges) &&

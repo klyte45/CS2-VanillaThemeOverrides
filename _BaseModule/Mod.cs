@@ -1,4 +1,5 @@
 ﻿using BridgeWE;
+using VanillaThemeOverride.Psl;
 using Colossal;
 using Colossal.Core;
 using Colossal.IO.AssetDatabase;
@@ -184,16 +185,23 @@ namespace VanillaThemeOverride
                     (typeof(WERoadFnBridge), "RoadFnBridge"),
                     (typeof(WELocalizationBridge), "LocalizationBridge"),
                     (typeof(WEModuleOptionsBridge), "ModuleOptionsBridge"),
+                    (typeof(WEUpdateGroupBridge), "UpdateGroupBridge"),
                 })
             {
-                var targetType = exportedTypes.First(x => x.Name == sourceClassName);
+                var targetType = exportedTypes.FirstOrDefault(x => x.Name == sourceClassName);
+                if (targetType == null)
+                {
+                    log.Warn($"WE type not found while patching: {sourceClassName} (PSL may require a newer Write Everywhere)");
+                    continue;
+                }
                 foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Static))
                 {
                     var srcMethod = targetType.GetMethod(method.Name, allFlags, null, method.GetParameters().Select(x => x.ParameterType).ToArray(), null);
                     if (srcMethod != null) Harmony.ReversePatch(srcMethod, method);
-                    else log.Warn($"Method not found while patching WE: {targetType.FullName} {srcMethod.Name}({string.Join(", ", method.GetParameters().Select(x => $"{x.ParameterType}"))})");
+                    else log.Warn($"Method not found while patching WE: {targetType.FullName} {method.Name}({string.Join(", ", method.GetParameters().Select(x => $"{x.ParameterType}"))})");
                 }
             }
+            PslRegistration.Register();
             return true;
         }
 
