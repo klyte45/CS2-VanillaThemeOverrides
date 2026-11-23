@@ -1,4 +1,4 @@
-﻿<WELayout>
+<WELayout>
   <updateGroup>0x00001401</updateGroup>
   <updateGroup>0x00001402</updateGroup>
   <updateGroup>0x00001501</updateGroup>
@@ -50,7 +50,7 @@
         <arraySpacing x="0" y="0" z="0" />
       </transform>
       <textMesh fontName="Street Sign Font" rescaleHeightOnTextOverflow="true">
-        <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/Game.Net.Aggregated;m_Aggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName/&amp;VanillaThemeOverride.Functions.AbbreviationsFn;ApplyAbbreviations">NEW TEXT</text>
+        <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/&amp;BelzontWE.Builtin.WERoadFn;GetRoadNamingAggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName/&amp;VanillaThemeOverride.Functions.AbbreviationsFn;ApplyAbbreviations">NEW TEXT</text>
         <MaxWidthMeters>0.72</MaxWidthMeters>
       </textMesh>
       <defaultStyle>
@@ -85,7 +85,7 @@
         <arraySpacing x="0" y="0" z="0" />
       </transform>
       <textMesh fontName="Street Sign Font">
-        <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/Game.Net.Aggregated;m_Aggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName">NEW TEXT</text>
+        <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/&amp;BelzontWE.Builtin.WERoadFn;GetRoadNamingAggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName">NEW TEXT</text>
         <MaxWidthMeters>0.72</MaxWidthMeters>
       </textMesh>
       <defaultStyle>
@@ -218,7 +218,7 @@
           <arraySpacing x="0" y="0" z="0" />
         </transform>
         <textMesh fontName="Street Sign Font" rescaleHeightOnTextOverflow="true">
-          <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/Game.Net.Aggregated;m_Aggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName/&amp;VanillaThemeOverride.Functions.AbbreviationsFn;ApplyAbbreviations">NEW TEXT</text>
+          <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/&amp;BelzontWE.Builtin.WERoadFn;GetRoadNamingAggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName/&amp;VanillaThemeOverride.Functions.AbbreviationsFn;ApplyAbbreviations">NEW TEXT</text>
           <MaxWidthMeters>0.72</MaxWidthMeters>
         </textMesh>
         <defaultStyle>
@@ -253,7 +253,7 @@
           <arraySpacing x="0" y="0" z="0" />
         </transform>
         <textMesh fontName="Street Sign Font">
-          <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/Game.Net.Aggregated;m_Aggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName">NEW TEXT</text>
+          <text formulae="&amp;BelzontWE.Builtin.WERoadFn;GetFromPropByTargetVar.m_refEdge/&amp;BelzontWE.Builtin.WERoadFn;GetRoadNamingAggregate/&amp;BelzontWE.Builtin.WEUtitlitiesFn;GetEntityName">NEW TEXT</text>
           <MaxWidthMeters>0.72</MaxWidthMeters>
         </textMesh>
         <defaultStyle>
