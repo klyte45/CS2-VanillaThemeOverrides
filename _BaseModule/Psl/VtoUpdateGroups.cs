@@ -5,9 +5,9 @@ namespace VanillaThemeOverride.Psl
         public const ushort Namespace = 0xF461;
 
         public const uint StreetPlateGeometry = 0xF4610101u;
-        public const uint StreetAddressRange = 0xF4610102u;
         public const uint AbbreviationRules = 0xF4610201u;
 
+        // WE overridable / systemwide (not registered by VTO).
         public const uint RoadNodeExtraData = 0x00001401u;
         public const uint RoadAggregation = 0x00001402u;
         public const uint BuildingAddress = 0x00001201u;

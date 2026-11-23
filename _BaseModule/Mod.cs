@@ -36,8 +36,7 @@ namespace VanillaThemeOverride
             MainThreadDispatcher.RegisterUpdater(DoWhenLoaded);
             MainThreadDispatcher.RegisterUpdater(LoadLocales);
 
-            updateSystem.UpdateAt<EdgeExtraDataUpdater2B>(SystemUpdatePhase.Modification2B);
-            updateSystem.UpdateAt<EdgeExtraDataUpdater>(SystemUpdatePhase.Rendering);
+            updateSystem.UpdateAt<VtoStreetPlateGeometryInvalidateSystem>(SystemUpdatePhase.Modification2B);
             updateSystem.World.CreateSystemManaged<AbbreviationManagementSystem>();
             (AssetDatabase<ParadoxMods>.instance.dataSource as ParadoxModsDataSource).onAfterActivePlaysetOrModStatusChanged += DoWhenLoaded;
         }

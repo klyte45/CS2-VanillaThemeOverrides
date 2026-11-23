@@ -2,7 +2,7 @@
 using BridgeWE;
 using Colossal.Entities;
 using Colossal.Mathematics;
-using Game.Buildings;
+using Game;
 using Game.Common;
 using Game.Net;
 using System.Collections.Generic;
@@ -10,7 +10,6 @@ using Unity.Entities;
 using Unity.Mathematics;
 using UnityEngine;
 using VanillaThemeOverride.Psl;
-using VanillaThemeOverride.Systems;
 
 namespace VanillaThemeOverride.Functions
 {
@@ -19,12 +18,6 @@ namespace VanillaThemeOverride.Functions
     {
         public struct StreetPlateCacheData : IComponentData
         {
-            public int thisMinNumber;
-            public int thisMaxNumber;
-            public int otherMinNumber;
-            public int otherMaxNumber;
-            public bool thisNodeIsMinNumber;
-            public bool otherNodeIsMinNumber;
             public float thisRoadAngle;
             public float otherRoadAngle;
             public Entity thisEdge;
@@ -43,11 +36,6 @@ namespace VanillaThemeOverride.Functions
                 => (edge == thisEdge && version == thisVersion) || (edge == otherEdge && version == otherVersion);
         }
 
-        [ModFormula(typeof(StreetNumberRange), RequiredUpdateGroups = new uint[] { VtoUpdateGroups.StreetAddressRange, VtoUpdateGroups.BuildingAddress, VtoUpdateGroups.RoadNodeExtraData })]
-        public static StreetNumberRange GetNumberRange(Entity reference, Dictionary<string, string> vars)
-            => RunWithCache(reference, vars, default, GenerateNumberText);
-
-
         [ModFormula(typeof(float3), RequiredUpdateGroups = new uint[] { VtoUpdateGroups.StreetPlateGeometry, VtoUpdateGroups.RoadNodeExtraData })]
         public static float3 GetSignDirectionAngle(Entity reference, Dictionary<string, string> vars)
             => RunWithCache(
@@ -60,8 +48,6 @@ namespace VanillaThemeOverride.Functions
         [ModFormula(typeof(float3), RequiredUpdateGroups = new uint[] { VtoUpdateGroups.StreetPlateGeometry, VtoUpdateGroups.RoadNodeExtraData })]
         public static float3 GetSignOffsetPosition(Entity reference, Dictionary<string, string> vars)
             => RunWithCache(reference, vars, default, (_, data, cachedData) => cachedData.offsetPosition);
-
-
 
         private delegate T StreetPlateCacheResultGetter<T>(
           Dictionary<string, string> vars,
@@ -86,10 +72,9 @@ namespace VanillaThemeOverride.Functions
                 else
                 {
                     PslRegistration.Refresh(VtoUpdateGroups.StreetPlateGeometry);
-                    EdgeExtraDataUpdater.EnqueueToRun((ecb) =>
-                    {
-                        ecb.RemoveComponent<StreetPlateCacheData>(reference);
-                    });
+                    // Drop stale cache next frame via ECB from a deferred action on the world.
+                    var ecb = World.DefaultGameObjectInjectionWorld.GetOrCreateSystemManaged<EndFrameBarrier>().CreateCommandBuffer();
+                    ecb.RemoveComponent<StreetPlateCacheData>(reference);
                 }
             }
 
@@ -102,27 +87,11 @@ namespace VanillaThemeOverride.Functions
             return resultGetterFn(vars, data, cachedData);
         }
 
-        private static StreetNumberRange GenerateNumberText(Dictionary<string, string> vars, (Entity RefEdge, ushort AzimuthDirection16bits, float3 CenterPoint, float3 RefPoint, Colossal.Hash128 VersionIdentifier) data, StreetPlateCacheData cachedData)
-        {
-            bool isThisNode = data.RefEdge == cachedData.thisEdge;
-            return new StreetNumberRange
-            {
-                thisNodeIsMinNumber = isThisNode ? cachedData.thisNodeIsMinNumber : cachedData.otherNodeIsMinNumber,
-                minNumber = isThisNode ? cachedData.thisMinNumber : cachedData.otherMinNumber,
-                maxNumber = isThisNode ? cachedData.thisMaxNumber : cachedData.otherMaxNumber
-            };
-        }
-
-
-
         private static StreetPlateCacheData UpdateCache(Entity reference, EntityManager em)
         {
             var dataThis = WERoadFnBridge.GetRoadOwnSegmentForProp(reference);
             var dataOther = WERoadFnBridge.GetRoadSideSegmentForProp(reference);
-
-            MapNumberRange(reference, dataThis, em, out bool thisNodeIsAtEnd, out int thisMinNumber, out int thisMaxNumber, out bool successThis);
-            MapNumberRange(reference, dataOther, em, out bool otherNodeIsAtEnd, out int otherMinNumber, out int otherMaxNumber, out bool successOther);
-            if (!successOther || !successThis)
+            if (dataThis.RefEdge == Entity.Null || dataOther.RefEdge == Entity.Null)
             {
                 return default;
             }
@@ -144,7 +113,6 @@ namespace VanillaThemeOverride.Functions
             var isOnOddSideMainProp = IsOddSide(transform.m_Position, nodeCenterCurve, .5f);
             float targetAngle = (thisRoadAngle + otherRoadAngle + ((thisRoadAngle > otherRoadAngle) == isOnOddSideMainProp ? 360 : 0)) / 2 % 360;
 
-
             for (int i = 0; i < lanes.Length; i++)
             {
                 if ((lanes[i].m_PathMethods & Game.Pathfind.PathMethod.Pedestrian) != 0
@@ -162,24 +130,17 @@ namespace VanillaThemeOverride.Functions
                         nearestDistanceAngle = diffAngle;
                         propPosition = MathUtils.Position(laneCurve.m_Bezier, pos);
                     }
-
                 }
             }
 
             StreetPlateCacheData cacheData = new()
             {
-                thisMinNumber = thisMinNumber,
-                thisMaxNumber = thisMaxNumber,
                 thisEdge = dataThis.RefEdge,
                 otherEdge = dataOther.RefEdge,
                 thisVersion = dataThis.VersionIdentifier,
                 otherVersion = dataOther.VersionIdentifier,
-                otherMaxNumber = otherMaxNumber,
-                otherMinNumber = otherMinNumber,
                 thisRoadAngle = thisRoadAngle - ((Quaternion)transform.m_Rotation).eulerAngles.y,
                 otherRoadAngle = otherRoadAngle - ((Quaternion)transform.m_Rotation).eulerAngles.y,
-                thisNodeIsMinNumber = thisNodeIsAtEnd,
-                otherNodeIsMinNumber = otherNodeIsAtEnd,
                 offsetPosition = new float3(((float3)(Matrix4x4.Rotate(transform.m_Rotation).inverse.MultiplyPoint(propPosition - transform.m_Position))).xz, 0).xzy,
                 _targetAngle = targetAngle,
                 _originalPos = transform.m_Position,
@@ -187,12 +148,10 @@ namespace VanillaThemeOverride.Functions
                 _otherRoadAngle = otherRoadAngle,
                 _isOddOnMainProp = isOnOddSideMainProp,
                 _nodeCenterCurve = nodeCenterCurve
-
             };
-            EdgeExtraDataUpdater.EnqueueToRun((ecb) =>
-            {
-                ecb.AddComponent(reference, cacheData);
-            });
+
+            var ecb = World.DefaultGameObjectInjectionWorld.GetOrCreateSystemManaged<EndFrameBarrier>().CreateCommandBuffer();
+            ecb.AddComponent(reference, cacheData);
             return cacheData;
         }
 
@@ -201,83 +160,6 @@ namespace VanillaThemeOverride.Functions
             float2 x2 = refPos.xz - MathUtils.Position(curve, curvePos).xz;
             float2 y2 = MathUtils.Right(MathUtils.Tangent(curve, curvePos).xz);
             return (math.dot(x2, y2) > 0f) != inverted;
-        }
-
-        private static void MapNumberRange(Entity reference,
-            (Entity RefEdge, ushort AzimuthDirection16bits, Unity.Mathematics.float3 CenterPoint, Unity.Mathematics.float3 RefPoint, Colossal.Hash128 VersionIdentifier) data,
-            EntityManager em, out bool nodeIsMinNumber, out int minNumber, out int maxNumber, out bool success)
-        {
-            var nextEdge = data.RefEdge;
-            var refNode = em.GetComponentData<Owner>(reference).m_Owner;
-            minNumber = int.MaxValue;
-            maxNumber = int.MinValue;
-            success = true;
-            while (em.TryGetComponent<Edge>(nextEdge, out var edgeNodes))
-            {
-                if (!em.TryGetComponent<EdgeExtraDataUpdater.EdgeNodeInformation>(nextEdge, out var edgeNodeInfo))
-                {
-                    EdgeExtraDataUpdater.UpdateEdgeData(nextEdge);
-                    success = false;
-                }
-                else
-                {
-                    if (edgeNodeInfo.minNumber < minNumber)
-                    {
-                        minNumber = edgeNodeInfo.minNumber;
-                    }
-                    if (edgeNodeInfo.maxNumber > maxNumber)
-                    {
-                        maxNumber = edgeNodeInfo.maxNumber;
-                    }
-                }
-                var otherNode = edgeNodes.m_Start == refNode
-                    ? edgeNodes.m_End
-                    : edgeNodes.m_Start;
-
-                if (em.TryGetBuffer<ConnectedEdge>(otherNode, true, out var edgesConnected)
-                    && edgesConnected.Length == 2
-                    && em.TryGetComponent<Aggregated>(edgesConnected[0].m_Edge, out var agg0)
-                    && em.TryGetComponent<Aggregated>(edgesConnected[1].m_Edge, out var agg1)
-                    && agg0.m_Aggregate == agg1.m_Aggregate)
-                {
-                    nextEdge = edgesConnected[0].m_Edge == nextEdge
-                        ? edgesConnected[1].m_Edge
-                        : edgesConnected[0].m_Edge;
-                    refNode = otherNode;
-                }
-                else
-                {
-                    break;
-                }
-            }
-
-            BuildingUtils.GetAddress(em, reference, data.RefEdge, 0f, out _, out var startSegmentNumber);
-            var numberSide = startSegmentNumber & 1;
-            maxNumber &= ~1;
-            minNumber &= ~1;
-            maxNumber |= numberSide;
-            minNumber |= numberSide;
-
-
-            BuildingUtils.GetAddress(em, reference, data.RefEdge, 1f, out _, out var endSegmentNumber);
-
-            var edgeCurve = em.GetComponentData<Curve>(data.RefEdge);
-
-            nodeIsMinNumber = (Vector3)edgeCurve.m_Bezier.a == (Vector3)data.CenterPoint == (startSegmentNumber < endSegmentNumber);
-        }
-
-
-        public struct StreetNumberRange
-        {
-            public bool thisNodeIsMinNumber;
-            public int maxNumber;
-            public int minNumber;
-
-            public readonly string FormatWithSeparator(Dictionary<string, string> vars)
-            {
-                var separator = vars.TryGetValue("separator", out var sep) ? sep : " ~ ";
-                return vars.ContainsKey("inverted") != thisNodeIsMinNumber ? $"{maxNumber}{separator}{minNumber}" : $"{minNumber}{separator}{maxNumber}";
-            }
         }
     }
 }

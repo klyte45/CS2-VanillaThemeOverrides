@@ -3,8 +3,7 @@
   <updateGroup>0x00001402</updateGroup>
   <updateGroup>0x00001501</updateGroup>
   <updateGroup>0x00000201</updateGroup>
-  <updateGroup>0xF4610102</updateGroup>
-  <updateGroup>0x00001201</updateGroup>
+    <updateGroup>0x00001201</updateGroup>
   <updateGroup>0xF4610201</updateGroup>
   <updateGroup>0xF4610101</updateGroup>
   <children>
@@ -12,8 +11,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <updateGroup>0xF4610101</updateGroup>
     <self itemName="Global Transform">
@@ -63,8 +61,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <updateGroup>0xF4610101</updateGroup>
     <self itemName="Sign1">
@@ -126,8 +123,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <updateGroup>0xF4610101</updateGroup>
     <self itemName="Sign2">

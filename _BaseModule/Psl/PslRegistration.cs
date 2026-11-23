@@ -18,7 +18,6 @@ namespace VanillaThemeOverride.Psl
                 }
 
                 WEUpdateGroupBridge.RegisterUpdateGroup(asm, VtoUpdateGroups.StreetPlateGeometry, VtoUpdateGroups.HexKey(VtoUpdateGroups.StreetPlateGeometry));
-                WEUpdateGroupBridge.RegisterUpdateGroup(asm, VtoUpdateGroups.StreetAddressRange, VtoUpdateGroups.HexKey(VtoUpdateGroups.StreetAddressRange));
                 WEUpdateGroupBridge.RegisterUpdateGroup(asm, VtoUpdateGroups.AbbreviationRules, VtoUpdateGroups.HexKey(VtoUpdateGroups.AbbreviationRules));
 
                 RegisterFormulas(asm);

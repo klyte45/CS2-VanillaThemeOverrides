@@ -3,8 +3,7 @@
   <updateGroup>0x00001402</updateGroup>
   <updateGroup>0x00001501</updateGroup>
   <updateGroup>0x00000201</updateGroup>
-  <updateGroup>0xF4610102</updateGroup>
-  <updateGroup>0x00001201</updateGroup>
+    <updateGroup>0x00001201</updateGroup>
   <updateGroup>0xF4610201</updateGroup>
   <self itemName="Back">
     <transform pivot="MiddleLeft" alignment="Left" arrayAxisOrder="XYZ">
@@ -38,8 +37,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="Toponimo">
       <transform pivot="MiddleLeft" alignment="Left" arrayAxisOrder="XYZ">
@@ -74,8 +72,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="Full Name">
       <transform pivot="MiddleLeft" alignment="Left" arrayAxisOrder="XYZ">
@@ -110,8 +107,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="NumRange">
       <transform pivot="BottomCenter" alignment="Left" arrayAxisOrder="XYZ">
@@ -124,7 +120,7 @@
         <arraySpacing x="0" y="0" z="0" />
       </transform>
       <textMesh fontName="Street Sign Font">
-        <text formulae="&amp;VanillaThemeOverride.Functions.StreetPlateFn;GetNumberRange.FormatWithSeparator">99999 ~ 99999</text>
+        <text formulae="&amp;BelzontAdr.AdrStreetAddressWEFn;GetNumberRange.FormatWithSeparator">99999 ~ 99999</text>
         <MaxWidthMeters>0.4</MaxWidthMeters>
       </textMesh>
       <defaultStyle>
@@ -146,8 +142,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="EntNum">
       <transform pivot="BottomCenter" alignment="Left" arrayAxisOrder="XYZ">
@@ -210,8 +205,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="Toponimo">
         <transform pivot="MiddleLeft" alignment="Left" arrayAxisOrder="XYZ">
@@ -246,8 +240,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="Full Name">
         <transform pivot="MiddleLeft" alignment="Left" arrayAxisOrder="XYZ">
@@ -282,8 +275,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="NumRange">
         <transform pivot="BottomCenter" alignment="Left" arrayAxisOrder="XYZ">
@@ -296,7 +288,7 @@
           <arraySpacing x="0" y="0" z="0" />
         </transform>
         <textMesh fontName="Street Sign Font">
-          <text formulae="&amp;VanillaThemeOverride.Functions.StreetPlateFn;GetNumberRange.FormatWithSeparator">99999 ~ 99999</text>
+          <text formulae="&amp;BelzontAdr.AdrStreetAddressWEFn;GetNumberRange.FormatWithSeparator">99999 ~ 99999</text>
           <MaxWidthMeters>0.4</MaxWidthMeters>
         </textMesh>
         <defaultStyle>
@@ -318,8 +310,7 @@
     <updateGroup>0x00001402</updateGroup>
     <updateGroup>0x00001501</updateGroup>
     <updateGroup>0x00000201</updateGroup>
-    <updateGroup>0xF4610102</updateGroup>
-    <updateGroup>0x00001201</updateGroup>
+        <updateGroup>0x00001201</updateGroup>
     <updateGroup>0xF4610201</updateGroup>
     <self itemName="EntNum">
         <transform pivot="BottomCenter" alignment="Left" arrayAxisOrder="XYZ">
